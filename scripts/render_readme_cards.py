@@ -224,8 +224,8 @@ T_HERO, T_HEAT, T_MONTH, T_TILES, T_ALPHA, T_SMALL = 0.0, 0.9, 1.6, 2.4, 2.9, 3.
 # ---------------------------------------------------------------- cards
 def hero(t: dict) -> Card:
     c = Card(1000, 300, t, "Bernardo Guterres",
-             "Bernardo Guterres. MSc Data Science and Machine Learning at UCL. I build ML systems, "
-             "local-first AI, and tools for trading research. A BG monogram sits on the left.")
+             "Bernardo Guterres. MSc Data Science and Machine Learning at UCL. ML engineer building "
+             "trading and AI systems. A BG monogram sits on the left.")
     c.css.append(".row{animation:row .35s steps(4,end) both}"
                  "@keyframes row{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}")
     # Monogram: a copper-edged square with BG built from rows of mono glyph texture.
@@ -259,7 +259,7 @@ def hero(t: dict) -> Card:
     c.text(sx, 160, "Guterres", "serif", 64, "accent")
     c.add("</g>")
     c.text(x, 202, "MSc Data Science & Machine Learning at UCL", "sans6", 24, "text")
-    c.text(x, 236, "I build ML systems, local-first AI, and tools for trading research.", "sans", 20,
+    c.text(x, 236, "ML engineer building trading and AI systems.", "sans", 20,
            "muted")
     return c
 
@@ -435,8 +435,8 @@ def alpha(t: dict) -> Card:
              "AlphaLab backtests strategies and exports a schema-validated strategy JSON that a person moves "
              "manually into AlphaLive. AlphaLive re-implements the signals and executes them with idempotent "
              "orders, circuit breakers and restart-safe state. AlphaSignal is an optional, fail-open sentiment "
-             "gate on BUY entries. A CI parity test shows zero decision-bar mismatches across seven strategies "
-             "on historical SPY and MSFT data.")
+             "gate on BUY entries. A CI parity test shows zero decision-bar mismatches (0 of 127) across seven "
+             "strategies on historical SPY and MSFT fixtures, with AlphaLive's bear-market filter disabled.")
     T = T_ALPHA
     c.text(44, 54, "FEATURED · TRADING RESEARCH", "mono5", 12.5, "accent", tracking=0.12)
     c.text(42, 98, "Alpha System", "serif", 40, "text")
@@ -484,7 +484,7 @@ def alpha(t: dict) -> Card:
           f'fill="{mix(t["card"], t["accent"], .1)}" stroke="{t["edge"]}"/></g>')
     c.text(68, 420, "MEASURED PARITY · CI TEST", "mono5", 12, "accent", tracking=0.1)
     c.text(68, 450, "0 decision-bar mismatches", "serif", 24, "text")
-    c.text(68, 472, "7 strategies · historical SPY/MSFT data", "mono", 13, "muted")
+    c.text(68, 472, "0 of 127 bars · 7 strategies · SPY/MSFT · bear-market filter off", "mono", 13, "muted")
     return c
 
 
@@ -513,35 +513,50 @@ def small(t: dict, which: str) -> Card:
             c.add(f'<rect class="ping" x="30" y="204" width="430" height="40" rx="9" fill="none" '
                   f'stroke="{t["accent2"]}" stroke-width="1.6" opacity="0"{anim(d + 0.6)}/>')
         return c
-    c = Card(490, 270, t, "RunnasUp",
-             "RunnasUp: running analytics with an explainable personal performance rating, drawn as a rising "
-             "line. A working prototype checked on synthetic data only.")
-    d = T_SMALL + 0.2
-    c.text(32, 48, "RUNNING ANALYTICS", "mono5", 12.5, "accent", tracking=0.12)
-    c.text(30, 94, "RunnasUp", "serif", 40, "text")
-    c.text(32, 126, "explainable personal performance rating", "sans", 19, "muted")
-    pts = [(34, 222), (80, 212), (122, 216), (168, 198), (212, 203), (256, 184), (302, 189), (348, 168),
-           (392, 173), (452, 152)]
-    c.add(f'<path d="M34 232 H456" stroke="{t["edge"]}"/>')
-    line = "M" + " L".join(f"{x} {y}" for x, y in pts)
-    c.add(f'<path d="{line}" fill="none" stroke="{mix(t["card"], t["accent"], .55)}" stroke-width="2.4" '
-          f'stroke-linecap="round" stroke-linejoin="round"/>')
-    c.add(f'<path d="{line}" pathLength="1" class="draw" fill="none" stroke="{t["accent"]}" stroke-width="2.4" '
-          f'stroke-linecap="round" stroke-linejoin="round"{anim(d + 0.4)}/>')
-    c.add(f'<circle cx="452" cy="152" r="5" fill="{t["accent"]}"/>')
-    c.text(456, 254, "prototype · synthetic data", "mono", 12, "muted", anchor="end")
+    tag, title, sub, line, left, right, desc = MINI[which]
+    c = Card(490, 270, t, title, desc)
+    c.text(32, 48, tag, "mono5", 12.5, "accent", tracking=0.12)
+    c.text(30, 94, title, "serif", 40, "text")
+    c.text(32, 126, sub, "sans", 19, "muted")
+    c.add(f'<circle cx="42" cy="172" r="4.5" fill="{t["accent"]}"/>')
+    c.text(60, 177, line, "mono", 14, "text")
+    c.add(f'<g><rect x="30" y="204" width="430" height="40" rx="9" '
+          f'fill="{t["chip"]}" stroke="{t["edge"]}"/></g>')
+    c.text(48, 229, left, "mono", 14, "muted")
+    c.text(444, 229, right, "mono5", 14, "accent", anchor="end")
     return c
 
 
+MINI = {
+    "marx": ("OVERALL WINNER · MISTRAL HACKATHON", "Marx", "live fact-checking of parliamentary debates",
+             "team project · two wins in 2026", "my part", "topic-graph engine →",
+             "Marx: live fact-checking of parliamentary debates. Team project and overall winner "
+             "of the Mistral Vibe Hackathon London, and winner of the algosoup FDE Hackathon London. Bernardo built the topic-graph engine."),
+    "andes": ("GOOGLE DEEPMIND TRACK WINNER", "Andes", "AI coordinator for a simulated power grid",
+              "533 outage cases · 0 failed checks", "my part", "LP solver + validator →",
+              "Andes: an AI coordinator for a simulated electricity grid. Team project and Google DeepMind track "
+              "winner at the Encode Club London Hackathon. Bernardo built the linear-programming dispatch solver "
+              "and independent validator; a stress sweep of 533 outage cases on the 5-node demo grid had zero "
+              "failed validation checks."),
+    "solvedin": ("C++20 · CONSTRAINT SOLVING", "SolvedIn", "exact solvers for logic puzzles",
+                 "bitsets · exact cover · MRV", "every solution", "independently validated →",
+                 "SolvedIn: C++20 exact solvers for logic puzzles using bitsets and exact cover, each with an "
+                 "independent validator."),
+}
+
+
 def highlights(t: dict) -> Card:
-    c = Card(1000, 294, t, "Selected highlights",
-             "Team wins in 2026: Google DeepMind track at the Encode Club London Hackathon, "
-             "and Round 3 of the G-Research London Quant Challenge.")
+    c = Card(1000, 423, t, "Selected highlights",
+             "Team wins in 2026: overall winner of the Mistral Vibe Hackathon London, "
+             "Google DeepMind track at the Encode Club London Hackathon, "
+             "and the G-Research London Quant Challenge.")
     awards = (
-        (97, "Encode Club London Hackathon", "GOOGLE DEEPMIND TRACK WINNER"),
-        (226, "G-Research London Quant Challenge", "ROUND 3 WINNER"),
+        (97, "Mistral Vibe Hackathon London", "OVERALL WINNER"),
+        (226, "Encode Club London Hackathon", "GOOGLE DEEPMIND TRACK WINNER"),
+        (355, "G-Research London Quant Challenge", "WINNER"),
     )
-    c.add(f'<path d="M42 147 H958" stroke="{t["edge"]}" stroke-width="1.5"/>')
+    for sep in (147, 276):
+        c.add(f'<path d="M42 {sep} H958" stroke="{t["edge"]}" stroke-width="1.5"/>')
     for i, (y, name, award) in enumerate(awards):
         c.add(f'<circle cx="65" cy="{y - 22}" r="18" fill="{t["chip"]}" stroke="{t["accent"]}"/>'
               f'<path d="M57 {y - 22} l5 5 l10 -10" fill="none" stroke="{t["accent"]}" '
@@ -597,8 +612,9 @@ def main() -> int:
         "tile-linkedin": lambda t: tile(t, s, 2),
         "alpha-system": lambda t: alpha(t),
         "jarvis": lambda t: small(t, "jarvis"),
-        "runnasup": lambda t: small(t, "runnasup"),
-        "highlights": lambda t: highlights(t),
+        "marx": lambda t: small(t, "marx"),
+        "andes": lambda t: small(t, "andes"),
+        "solvedin": lambda t: small(t, "solvedin"),
     }
     for name, fn in jobs.items():
         for theme, t in THEMES.items():
