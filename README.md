@@ -28,6 +28,6 @@ Parity: [0 of 127 decision bars differ](https://github.com/bernardoguterres/alph
 - [**jarvis**](https://github.com/bernardoguterres/jarvis): local-first macOS assistant with persistent memory that asks before it acts.
 - [**solvedin**](https://github.com/bernardoguterres/solvedin): C++20 exact solvers for six logic puzzles, plus two word-game helpers.
 - [**xai-dr-finance**](https://github.com/bernardoguterres/xai-dr-finance): BSc thesis turning dimensionality reduction into auditable IF-THEN rules.
-- [**deeplob**](https://github.com/bernardoguterres/deeplob) · [**nba-mvp**](https://github.com/bernardoguterres/nbaMVPPredictor) · [**runnasup**](https://github.com/bernardoguterres/runnasup)
+- [**deeplob**](https://github.com/bernardoguterres/deeplob) · [**nba-mvp**](https://github.com/bernardoguterres/nba-mvp) · [**runnasup**](https://github.com/bernardoguterres/runnasup)
 
 Python · PyTorch · C++ · SQL · TypeScript · FastAPI · React
